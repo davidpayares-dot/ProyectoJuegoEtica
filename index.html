@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="Author" content="David Payares">
+<title>Pagina Principal</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    color: #222;
+  }
+
+  header {
+    background: #1e3a5f;
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    font-size: 0.85rem;
+    color: #ccd6e0;
+  }
+
+  nav {
+    background: #16304f;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px;
+  }
+
+  nav button {
+    background: none;
+    border: 1px solid #ccd6e0;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+
+  nav button:hover {
+    background: #1e3a5f;
+  }
+
+  .page { display: none; max-width: 780px; margin: 30px auto; padding: 0 16px 50px; }
+  .page.active { display: block; }
+
+  h2 {
+    font-size: 1.3rem;
+    color: #1e3a5f;
+    border-bottom: 2px solid #1e3a5f;
+    padding-bottom: 6px;
+    margin-bottom: 18px;
+  }
+
+  h3 { font-size: 1rem; color: #1e3a5f; margin: 16px 0 6px; }
+
+  p { font-size: 0.92rem; line-height: 1.65; margin-bottom: 10px; }
+
+  .card {
+    background: white;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid #1e3a5f;
+  }
+
+  .card h3 { margin-top: 0; }
+
+  /* JUEGO */
+  #score-bar {
+    background: white;
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    border: 1px solid #ddd;
+  }
+
+  #score-num { font-weight: bold; color: #1e3a5f; }
+
+  #dilema-box {
+    background: white;
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 14px;
+    border: 1px solid #ddd;
+  }
+
+  #dilema-titulo {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #888;
+    margin-bottom: 8px;
+  }
+
+  #dilema-texto { font-size: 0.95rem; line-height: 1.65; }
+
+  .opciones { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+
+  .opcion-btn {
+    background: #f0f0f0;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    padding: 10px 14px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-family: Arial, sans-serif;
+  }
+
+  .opcion-btn:hover { background: #1e3a5f; color: white; border-color: #1e3a5f; }
+
+  #feedback-box {
+    display: none;
+    background: #eafaf1;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 12px;
+    border-left: 4px solid #27ae60;
+    font-size: 0.9rem;
+  }
+
+  #feedback-box.malo { background: #fdf0f0; border-left-color: #e74c3c; }
+
+  #feedback-titulo { font-weight: bold; margin-bottom: 6px; }
+  #feedback-texto { line-height: 1.6; }
+  #feedback-principio { margin-top: 8px; font-size: 0.82rem; color: #555; font-style: italic; }
+
+  #btn-siguiente {
+    display: none;
+    margin-top: 14px;
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 24px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+
+  #btn-siguiente:hover { background: #16304f; }
+
+  #resultado-final {
+    display: none;
+    background: white;
+    border-radius: 6px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #ddd;
+  }
+
+  #resultado-final h3 { font-size: 1.2rem; margin-bottom: 10px; color: #1e3a5f; }
+
+  #btn-reiniciar {
+    margin-top: 16px;
+    background: #1e3a5f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 24px;
+    cursor: pointer;
+    font-size: 0.88rem;
+  }
+
+  #btn-reiniciar:hover { background: #16304f; }
+
+  .reflexion-item {
+    background: white;
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    border: 1px solid #ddd;
+  }
+
+  .reflexion-item h3 { margin-top: 0; }
+
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ética Profesional en Ingeniería de Sistemas</h1>
+  <p>Juego de Ética</p>
+</header>
+
+<nav>
+  <button onclick="mostrar('intro')">Introducción</button>
+  <button onclick="mostrar('principios')">Principios Éticos</button>
+  <button onclick="mostrar('normas')">Normativa</button>
+  <button onclick="mostrar('juego')">🎮 Juego de Dilemas</button>
+  <button onclick="mostrar('reflexion')">Reflexión</button>
+</nav>
+
+<!-- INTRODUCCIÓN -->
+<div id="intro" class="page active">
+  <h2>¿Qué es la Ética Profesional?</h2>
+
+  <div class="card">
+    <h3>Definición básica</h3>
+    <p>La ética es básicamente el estudio de lo que está bien y lo que está mal. En el ámbito profesional, nos ayuda a tomar decisiones correctas cuando ejercemos nuestra carrera, especialmente cuando esas decisiones afectan a otras personas.</p>
+  </div>
+
+  <div class="card">
+    <h3>¿Por qué importa en sistemas?</h3>
+    <p>Como ingenieros de sistemas manejamos datos, construimos software y diseñamos sistemas que usa mucha gente. Si tomamos malas decisiones, las consecuencias pueden ser graves: desde filtrar información privada hasta crear software que discrimina personas sin querer.</p>
+    <p>Por eso la ética no es solo un tema teórico, es algo que vamos a necesitar en el trabajo real.</p>
+  </div>
+
+  <div class="card">
+    <h3>Valores profesionales importantes</h3>
+    <p><strong>Honestidad:</strong> ser transparentes con los clientes y compañeros, incluso cuando nos equivocamos.</p>
+    <p><strong>Responsabilidad:</strong> hacernos cargo de lo que desarrollamos y sus consecuencias.</p>
+    <p><strong>Competencia:</strong> trabajar solo en lo que sabemos hacer bien, o estudiar antes de hacerlo.</p>
+    <p><strong>Respeto:</strong> considerar el bienestar de los usuarios en cada decisión que tomemos.</p>
+  </div>
+</div>
+
+<!-- PRINCIPIOS -->
+<div id="principios" class="page">
+  <h2>Principios Éticos</h2>
+
+  <div class="card">
+    <h3>1. Beneficencia</h3>
+    <p>Todo lo que desarrollemos debe buscar el bien de las personas. Los sistemas existen para ayudar, no para aprovecharse de los usuarios.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. No maleficencia</h3>
+    <p>Evitar causar daño, ya sea de forma intencional o sin querer. Esto incluye proteger datos personales y no crear software que pueda hacerle daño a alguien.</p>
+  </div>
+
+  <div class="card">
+    <h3>3. Autonomía</h3>
+    <p>Los usuarios tienen derecho a saber qué hace un sistema y a tomar decisiones informadas. Un sistema no debería engañar a las personas ni manipular su comportamiento.</p>
+  </div>
+
+  <div class="card">
+    <h3>4. Justicia</h3>
+    <p>La tecnología que desarrollamos debería ser justa para todos. No crear sistemas que discriminen personas por su región, género, raza u otras características.</p>
+  </div>
+
+  <div class="card">
+    <h3>5. Transparencia</h3>
+    <p>Ser honestos sobre lo que puede y no puede hacer un sistema. Si hay riesgos, hay que comunicarlos, no ocultarlos.</p>
+  </div>
+</div>
+
+<!-- NORMATIVA -->
+<div id="normas" class="page">
+  <h2>Estándares y Normativa</h2>
+
+  <div class="card">
+    <h3>Código de Ética ACM</h3>
+    <p>La ACM (Association for Computing Machinery) es una de las organizaciones más importantes en informática. Su código de ética dice que los profesionales deben contribuir al bienestar social, actuar con honestidad y respetar la privacidad de las personas.</p>
+  </div>
+
+  <div class="card">
+    <h3>Código de Ética IEEE</h3>
+    <p>El IEEE es otra organización de referencia en ingeniería. Su código pide a los profesionales actuar con integridad, asumir responsabilidad por sus decisiones y rechazar sobornos o conflictos de interés. También hace énfasis en mejorar continuamente como profesional.</p>
+  </div>
+
+  <div class="card">
+    <h3>Normativa colombiana</h3>
+    <p><strong>Ley 1581 de 2012:</strong> la ley de protección de datos personales en Colombia. Obliga a las empresas a pedir permiso antes de usar datos de las personas y a proteger esa información.</p>
+    <p><strong>Ley 1273 de 2009:</strong> tipifica los delitos informáticos en Colombia, como el acceso no autorizado a sistemas, el robo de información y el daño de datos.</p>
+    <p><strong>Ley 527 de 1999:</strong> reconoce la validez legal del comercio electrónico y los documentos digitales en el país.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ejemplos reales donde la ética falló</h3>
+    <p><strong>Cambridge Analytica (2018):</strong> usaron datos de millones de usuarios de Facebook sin su consentimiento para influir en elecciones. Un caso claro de violación a la privacidad y la autonomía.</p>
+    <p><strong>Volkswagen (2015):</strong> programaron sus vehículos para engañar las pruebas de emisiones contaminantes. Ingenieros desarrollaron ese software, lo que generó consecuencias legales y ambientales enormes.</p>
+  </div>
+</div>
+
+<!-- JUEGO -->
+<div id="juego" class="page">
+  <h2>🎮 Juego de Dilemas Éticos</h2>
+  <p style="margin-bottom:16px; font-size:0.9rem;">Acá te presento situaciones reales del trabajo en sistemas. Elige la opción que consideres más correcta y mira qué consecuencias tiene tu decisión.</p>
+
+  <div id="score-bar">
+    <span>Dilema <span id="num-dilema">1</span> de 4</span>
+    <span>Puntaje: <span id="score-num">0</span> / 100</span>
+  </div>
+
+  <div id="dilema-box">
+    <div id="dilema-titulo"></div>
+    <div id="dilema-texto"></div>
+    <div class="opciones" id="opciones-box"></div>
+  </div>
+
+  <div id="feedback-box">
+    <div id="feedback-titulo"></div>
+    <div id="feedback-texto"></div>
+    <div id="feedback-principio"></div>
+  </div>
+
+  <button id="btn-siguiente" onclick="siguienteDilema()">Siguiente →</button>
+
+  <div id="resultado-final">
+    <h3 id="resultado-titulo"></h3>
+    <p id="resultado-texto" style="margin-bottom:8px;"></p>
+    <p id="resultado-score" style="font-weight:bold; color:#1e3a5f;"></p>
+    <button id="btn-reiniciar" onclick="reiniciar()">Volver a intentar</button>
+  </div>
+</div>
+
+<!-- REFLEXIÓN -->
+<div id="reflexion" class="page">
+  <h2>Reflexión</h2>
+
+  <div class="reflexion-item">
+    <h3>Justificación del diseño</h3>
+    <p>Decidí hacer una web sencilla con navegación por secciones para que sea fácil de recorrer. Quería que primero se viera la teoría y al final el juego, para que quien lo use ya tenga contexto antes de tomar decisiones en los dilemas. No usé librerías externas para mantener el código limpio y fácil de entender.</p>
+  </div>
+
+  <div class="reflexion-item">
+    <h3>Principios éticos que apliqué al desarrollar esto</h3>
+    <p>Al diseñar el juego traté de aplicar el principio de <strong>transparencia</strong>: cuando el usuario toma una decisión incorrecta, el feedback le explica por qué estuvo mal y qué principio se violó, en vez de solo decirle "incorrecto". También apliqué <strong>autonomía</strong> al no guiar al jugador hacia la respuesta correcta, sino dejar que elija libremente y aprenda de las consecuencias.</p>
+  </div>
+
+  <div class="reflexion-item">
+    <h3>Lecciones aprendidas</h3>
+    <p>Lo más interesante fue darme cuenta de que la ética en sistemas no es algo abstracto. Los dilemas del juego están basados en situaciones reales que les pasan a ingenieros todos los días: presiones del jefe, conflictos de interés, errores que nadie quiere reportar.</p>
+    <p>Aprendí que muchas veces la decisión ética no es la más cómoda ni la que le conviene a la empresa, pero es la correcta. Y que como futuros ingenieros vamos a tener que saber defender esas decisiones con argumentos sólidos.</p>
+  </div>
+</div>
+
+
+
+<script>
+var dilemas = [
+  {
+    titulo: "Dilema 1 — Privacidad de datos",
+    texto: "Estás trabajando en una empresa y tu jefe te pide usar los datos de los usuarios para enviarles publicidad sin avisarles. Te dice que 'todo el mundo lo hace'. ¿Qué haces?",
+    opciones: [
+      { texto: "Lo haces, es una orden de tu jefe y no quieres problemas.", correcta: false },
+      { texto: "Te niegas y le explicas que eso viola la Ley 1581 de 2012.", correcta: true },
+      { texto: "Lo haces pero le avisas a algunos usuarios de confianza.", correcta: false }
+    ],
+    feedback_bueno: "Correcto. Usar datos personales sin consentimiento viola la Ley 1581 de 2012 y el principio de autonomía. Un profesional ético tiene que señalar esto, aunque venga de un superior.",
+    feedback_malo: "Que 'todo el mundo lo haga' no lo hace ni ético ni legal. La Ley 1581 exige que las personas den su permiso explícito antes de usar sus datos personales.",
+    principio: "Principio relacionado: Autonomía · Ley 1581 de 2012"
+  },
+  {
+    titulo: "Dilema 2 — Vulnerabilidad de seguridad",
+    texto: "Encuentras un error de seguridad grave en el sistema que estás desarrollando. Reportarlo retrasa el lanzamiento dos semanas. Tu jefe te presiona para lanzar igual. ¿Qué haces?",
+    opciones: [
+      { texto: "Lanzas el sistema. Si algo pasa, no es solo tu culpa.", correcta: false },
+      { texto: "Te niegas a lanzar y documentas el error formalmente.", correcta: true },
+      { texto: "Lanzas pero le avisas al cliente en privado.", correcta: false }
+    ],
+    feedback_bueno: "Correcto. Lanzar un sistema con vulnerabilidades conocidas pone en riesgo a los usuarios. El Código ACM es claro: el bienestar público va antes que los intereses comerciales.",
+    feedback_malo: "Lanzar software sabiendo que tiene un fallo grave es una falla ética. El ingeniero tiene responsabilidad sobre lo que entrega, independientemente de las presiones del negocio.",
+    principio: "Principio relacionado: No maleficencia · Responsabilidad (ACM)"
+  },
+  {
+    titulo: "Dilema 3 — Conflicto de interés",
+    texto: "Eres consultor y tienes que recomendar una plataforma a un cliente. Una empresa te ofrece plata si la recomiendas, aunque no es la mejor opción para el cliente. ¿Qué haces?",
+    opciones: [
+      { texto: "Aceptas el dinero y la recomiendas, total el cliente no se va a enterar.", correcta: false },
+      { texto: "Rechazas el dinero y recomiendas la mejor opción para el cliente.", correcta: true },
+      { texto: "Aceptas el dinero pero igual recomiendas la mejor opción.", correcta: false }
+    ],
+    feedback_bueno: "Correcto. Recibir dinero a cambio de una recomendación es un conflicto de interés. El Código IEEE prohíbe recibir beneficios que afecten tu objetividad como profesional.",
+    feedback_malo: "Recibir una comisión para favorecer a un proveedor compromete tu integridad, aunque al final tomes la decisión correcta. El simple hecho de aceptar el dinero ya es un problema ético.",
+    principio: "Principio relacionado: Honestidad · Integridad (IEEE)"
+  },
+  {
+    titulo: "Dilema 4 — Algoritmo con sesgo",
+    texto: "El sistema de contratación que desarrollaste está discriminando sin querer a candidatos de ciertas regiones. Tu empresa quiere seguir usándolo porque 'los resultados del negocio son buenos'. ¿Qué haces?",
+    opciones: [
+      { texto: "No dices nada, ya está en producción y no es tu problema.", correcta: false },
+      { texto: "Reportas el sesgo y proponés revisarlo, aunque implique más trabajo.", correcta: true },
+      { texto: "Ajustas algo pequeño en el modelo pero no lo reportas formalmente.", correcta: false }
+    ],
+    feedback_bueno: "Correcto. Un algoritmo que discrimina personas viola el principio de justicia. El ingeniero tiene la responsabilidad de señalar y corregir esos problemas, incluso si nadie más los notó.",
+    feedback_malo: "Ignorar un sesgo que perjudica a personas reales es una falla ética grave. Que el negocio vaya bien no justifica que el sistema sea injusto con ciertos grupos.",
+    principio: "Principio relacionado: Justicia · Responsabilidad social"
+  }
+];
+
+var actual = 0;
+var puntaje = 0;
+var respondido = false;
+
+function mostrar(id) {
+  var paginas = document.querySelectorAll('.page');
+  for (var i = 0; i < paginas.length; i++) {
+    paginas[i].classList.remove('active');
+  }
+  document.getElementById(id).classList.add('active');
+}
+
+function cargarDilema() {
+  if (actual >= dilemas.length) return;
+  var d = dilemas[actual];
+
+  document.getElementById('num-dilema').textContent = actual + 1;
+  document.getElementById('dilema-titulo').textContent = d.titulo;
+  document.getElementById('dilema-texto').textContent = d.texto;
+
+  var box = document.getElementById('opciones-box');
+  box.innerHTML = '';
+
+  for (var i = 0; i < d.opciones.length; i++) {
+    var btn = document.createElement('button');
+    btn.className = 'opcion-btn';
+    btn.textContent = d.opciones[i].texto;
+    btn.setAttribute('data-correcta', d.opciones[i].correcta);
+    btn.onclick = (function(correcta) {
+      return function() { responder(correcta); };
+    })(d.opciones[i].correcta);
+    box.appendChild(btn);
+  }
+
+  document.getElementById('feedback-box').style.display = 'none';
+  document.getElementById('btn-siguiente').style.display = 'none';
+  document.getElementById('resultado-final').style.display = 'none';
+  document.getElementById('dilema-box').style.display = 'block';
+  document.getElementById('score-bar').style.display = 'flex';
+  respondido = false;
+}
+
+function responder(correcta) {
+  if (respondido) return;
+  respondido = true;
+
+  var d = dilemas[actual];
+  var fb = document.getElementById('feedback-box');
+  fb.style.display = 'block';
+
+  if (correcta) {
+    puntaje += 25;
+    fb.className = '';
+    document.getElementById('feedback-titulo').textContent = '✅ Buena decisión';
+    document.getElementById('feedback-texto').textContent = d.feedback_bueno;
+  } else {
+    fb.className = 'malo';
+    document.getElementById('feedback-titulo').textContent = '❌ No era la mejor opción';
+    document.getElementById('feedback-texto').textContent = d.feedback_malo;
+  }
+
+  document.getElementById('feedback-principio').textContent = d.principio;
+  document.getElementById('score-num').textContent = puntaje;
+
+  var botones = document.querySelectorAll('.opcion-btn');
+  for (var i = 0; i < botones.length; i++) {
+    botones[i].style.pointerEvents = 'none';
+    botones[i].style.opacity = '0.6';
+  }
+
+  if (actual < dilemas.length - 1) {
+    document.getElementById('btn-siguiente').style.display = 'inline-block';
+  } else {
+    setTimeout(mostrarResultado, 600);
+  }
+}
+
+function siguienteDilema() {
+  actual++;
+  cargarDilema();
+}
+
+function mostrarResultado() {
+  document.getElementById('dilema-box').style.display = 'none';
+  document.getElementById('feedback-box').style.display = 'none';
+  document.getElementById('btn-siguiente').style.display = 'none';
+  document.getElementById('score-bar').style.display = 'none';
+
+  var fin = document.getElementById('resultado-final');
+  fin.style.display = 'block';
+
+  var titulo, texto;
+  if (puntaje === 100) {
+    titulo = '🏆 Excelente resultado';
+    texto = 'Tomaste las decisiones correctas en todos los dilemas. Eso muestra que tienes claro cómo aplicar los principios éticos en situaciones reales.';
+  } else if (puntaje >= 50) {
+    titulo = '👍 Buen trabajo';
+    texto = 'La mayoría de tus decisiones fueron correctas. Revisa los casos donde fallaste para reforzar esos principios.';
+  } else {
+    titulo = '📚 Hay que repasar';
+    texto = 'Las decisiones éticas no siempre son las más fáciles. Te recomendamos volver a la parte teórica y intentarlo de nuevo.';
+  }
+
+  document.getElementById('resultado-titulo').textContent = titulo;
+  document.getElementById('resultado-texto').textContent = texto;
+  document.getElementById('resultado-score').textContent = 'Puntaje: ' + puntaje + ' / 100';
+}
+
+function reiniciar() {
+  actual = 0;
+  puntaje = 0;
+  document.getElementById('score-num').textContent = 0;
+  cargarDilema();
+  document.getElementById('dilema-box').style.display = 'block';
+  document.getElementById('score-bar').style.display = 'flex';
+}
+
+cargarDilema();
+</script>
+</body>
+</html>
